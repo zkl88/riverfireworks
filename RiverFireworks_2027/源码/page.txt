@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#030914">
+<meta name="color-scheme" content="dark">
+<title>江上焰火 · 2027 跨年夜</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent} [hidden]{display:none!important}
+:root{--gold:#f5d69f;--ivory:#fff3d9;--serif:"STSong","Songti SC","SimSun","Noto Serif CJK SC",serif;--inset:clamp(22px,3.5vw,74px)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030914;color:var(--ivory);font:14px/1.45 "Microsoft YaHei UI","PingFang SC",sans-serif;user-select:none}
+#sky{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#overlay{position:absolute;inset:0;pointer-events:none;transition:opacity .55s;background:linear-gradient(#01071655,transparent 17%,transparent 78%,#0007139c 100%)}
+header,footer{display:flex;position:absolute;justify-content:space-between;align-items:center;left:max(env(safe-area-inset-left),var(--inset));right:max(env(safe-area-inset-right),var(--inset));gap:12px}
+header{top:max(env(safe-area-inset-top),4.4vh)}footer{bottom:max(env(safe-area-inset-bottom),5vh);align-items:flex-end}
+nav,.actions,.signature,.group,button,.clockline,.chapter{display:flex;align-items:center}
+.signature{gap:14px;filter:drop-shadow(0 1px 6px #0008)}#logo{width:44px;height:44px;color:var(--gold)}
+h1{font:normal 27px/1.16 var(--serif);letter-spacing:.22em;margin:0}
+.signature small{display:block;margin:6px 0 0 1px;color:var(--gold);font:10px/1.25 Georgia,serif;letter-spacing:.24em}
+nav,.actions{pointer-events:auto;gap:10px}
+button{cursor:pointer;justify-content:center;gap:9px;font:inherit;letter-spacing:.045em;color:var(--ivory);background:#08152680;border:1px solid #fce1b634;transition:background .2s,transform .2s,border-color .2s;border-radius:32px;min-height:42px;padding:0 17px;white-space:nowrap;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+button:focus-visible{outline:2px solid #ffdaa2;outline-offset:4px}button:active{transform:scale(.95)}button svg,.clockline svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){button:hover{background:#30415899;border-color:#ffebc590;transform:translateY(-2px)}#play:hover{background:#fff0c9}}
+nav .icon{width:43px;padding:0;min-height:43px}
+#quality{font-size:13px;padding:0 14px;gap:8px}
+#quality .arrow{width:12px;height:12px}
+.options{position:relative}
+#levels{position:absolute;top:calc(100% + 12px);right:0;min-width:128px;background:#071529ed;border:1px solid #fce1b634;box-shadow:0 10px 40px #0005;border-radius:16px;padding:5px;backdrop-filter:blur(16px)}
+#levels button{width:100%;border:0;border-radius:12px;background:transparent;justify-content:space-between;font-size:13px;padding:0 14px}
+#levels button:hover{background:#ffebb314}#levels [aria-pressed=true]{color:var(--gold)}#levels [aria-pressed=true]::after{content:"✓"}
+#sound[aria-pressed=true],#mode[aria-pressed=true]{color:var(--gold);border-color:#fdcf8699;background:#33271b73}
+.actions{gap:13px;padding-bottom:2px}.actions button{min-height:49px;padding:0 23px;font-weight:500}
+#play{padding:0 28px;background:linear-gradient(110deg,#fcecc5,#ebc178);border-color:#ffedae88;color:#271d0e;box-shadow:0 0 30px #e4993617}
+#play svg{width:17px;height:17px;stroke-width:2}
+#pause{width:49px;padding:0}
+.clockline,.chapter{color:var(--gold);gap:9px;letter-spacing:.1em;font-size:12px}
+.clockline i{height:3px;width:3px;transform:rotate(45deg);background:currentColor}
+#readout{text-shadow:0 1px 12px #0008}
+#count{font:normal clamp(33px,3.25vw,58px)/1.02 "Times New Roman",serif;font-variant-numeric:tabular-nums;letter-spacing:.055em;margin:7px 0 -3px}
+#count b{font-size:.72em;vertical-align:12%;font-weight:normal;color:var(--gold);margin:0 .1em}
+#count small{font:16px var(--serif);margin:0 .55em 0 .12em}
+#act{font:normal 23px/1.25 var(--serif);letter-spacing:.18em;margin:0 0 10px}
+#act i{vertical-align:9%;margin-right:15px;font:12px Georgia;letter-spacing:.14em;color:var(--gold)}
+#track{width:clamp(90px,12vw,210px);height:2px;background:#ffefd230}#track i{display:block;height:100%;background:var(--gold);transform-origin:left}
+#duration{font:12px Georgia;letter-spacing:.1em}#hint{position:absolute;bottom:calc(5vh + 13px);left:50%;transform:translateX(-50%);color:#fff0d6d9;font-size:13px;letter-spacing:.14em;white-space:nowrap;transition:opacity .9s;text-shadow:0 1px 4px black,0 2px 9px #02050e}
+#hint svg{width:15px;height:15px;vertical-align:-3px;margin-right:9px;fill:var(--gold)}
+#poem,#toast{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:var(--ivory);text-shadow:0 0 35px #ffae6099,0 2px 14px #080615;white-space:nowrap}
+#poem{opacity:0;transition:opacity .9s}
+#poem.visible{opacity:1}
+#big{font:clamp(68px,9vw,160px)/1 "Times New Roman",serif;letter-spacing:.07em;text-indent:.07em}
+#wish{margin-top:13px;font:clamp(16px,1.6vw,32px)/1.5 var(--serif);letter-spacing:.45em;text-indent:.45em}
+#wish::after,#wish::before{display:inline-block;content:"";height:1px;width:36px;background:linear-gradient(90deg,#f8cc82,transparent);vertical-align:middle;margin:0 .65em}
+#wish::before{transform:scaleX(-1)}
+#poem.number{transition:none}#poem.number #big{font-size:clamp(112px,20vh,250px);animation:pulse 1s ease-out infinite}
+#poem.number #wish{font-size:14px}
+@keyframes pulse{from{transform:scale(.88);opacity:.25}30%,84%{opacity:1}to{transform:scale(1.06);opacity:.6}}
+#toast{top:16%;font-size:13px;padding:9px 20px;letter-spacing:.08em;border-radius:30px;background:#061323b0;border:1px solid #fde1ae26;transition:opacity .4s;opacity:0}
+body.clear #overlay{opacity:0;pointer-events:none}body.clear nav,body.clear .actions{pointer-events:none}body.clear #sky{cursor:none}
+@media(max-width:1020px){#hint{bottom:calc(5vh + 85px);font-size:12px}.actions{gap:8px}.actions button,#play{padding:0 18px;min-height:45px}#pause{width:45px}.actions svg{width:16px;height:16px}}
+@media(max-width:680px){
+:root{--inset:16px}header{top:max(21px,env(safe-area-inset-top))}h1{font-size:20px;letter-spacing:.16em}.signature{gap:7px}.signature small{font-size:7px;letter-spacing:.23em}#logo{width:29px;height:29px}
+nav{gap:5px}nav .icon,nav #quality{min-height:38px;width:38px;padding:0}nav svg{width:17px;height:17px}#quality span,#quality .arrow{display:none}
+footer{bottom:max(24px,env(safe-area-inset-bottom));align-items:center;flex-direction:column;gap:19px}
+#readout{text-align:center;position:relative;isolation:isolate}
+#readout:before{content:"";position:absolute;inset:-25px -55px;z-index:-1;background:radial-gradient(ellipse at center,#010816bb 4%,#02102377 38%,transparent 72%);pointer-events:none}.clockline,.chapter{justify-content:center;font-size:11px}#count{font-size:31px;margin-top:4px}#act{font-size:20px;margin-bottom:6px}#track{width:98px}.actions button,#play{padding:0 16px;font-size:13px;gap:7px;min-height:43px}#pause{width:43px}#hint{bottom:calc(30vh + 24px)}
+#poem{top:22%}#poem.number{top:34%}#wish{letter-spacing:.26em}#wish::before,#wish::after{width:20px}
+}
+@media(max-height:540px){header{top:14px}footer{bottom:14px;flex-direction:row;align-items:flex-end}#hint{display:none}#logo{width:26px;height:26px}h1{font-size:20px}.signature small{display:none}.actions button,#play{min-height:40px;font-size:12px;padding:0 15px}#pause{width:40px}#count{font-size:28px}#poem{top:34%}#big{font-size:64px}#readout{text-align:left}#act{font-size:17px}#toast{top:23%}}
+@media(max-width:370px){.actions button,#play{padding:0 11px}#logo{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-label="江上焰火。轻触天空可在指定位置放烟花"></canvas>
+<div id="poem" aria-live="polite"><div id="big"></div><div id="wish"></div></div>
+<div id="overlay">
+<header>
+<div class="signature">
+<svg id="logo" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"></svg>
+<div><h1>江上焰火</h1><small>RIVERLIGHT &nbsp;·&nbsp; 2027</small></div></div>
+<nav aria-label="观演设置">
+<button id="sound" class="icon" title="开启音效 (S)" aria-label="开启音效" aria-pressed="false"></button>
+<div class="options">
+<button id="quality" aria-label="画质 · 均衡" title="切换画质 (Q)" aria-expanded="false" aria-controls="levels">
+<svg viewBox="0 0 24 24"><path d="M3 19V14H6V19H3M10 19V9H13V19H10M17 19V4H20V19H17Z"/></svg>
+<span>均衡</span><svg class="arrow" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="levels" hidden><button aria-pressed="false">流畅</button><button aria-pressed="true">均衡</button><button aria-pressed="false">细腻</button></div>
+</div>
+<button id="full" class="icon" title="全屏 (F)" aria-label="全屏"></button>
+</nav>
+</header>
+<div id="hint"><svg viewBox="0 0 20 20"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z"/></svg><span>轻点夜空，绽放一束烟花</span></div>
+<footer>
+<div id="readout">
+<div id="clock"><div class="clockline"><span id="clockLabel">距 2027 年</span><i></i>北京时间</div><div id="count"></div></div>
+<div id="showing" hidden><div id="act"></div><div class="chapter"><div id="track"><i></i></div><span id="duration"></span></div></div>
+</div>
+<div class="actions">
+<button id="mode" aria-pressed="false" title="切换自动表演和手动发射 (M)"></button>
+<button id="pause" hidden aria-label="暂停" title="暂停 (空格)"></button>
+<button id="play" title="完整演出 · 2 分 07 秒 (R)"></button>
+</div>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+(()=>{
+const $=s=>document.querySelector(s), clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), TAU=Math.PI*2;
+function seeded(n){return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
+const levels=[{pixels:930000,dpr:1,detail:.65},{pixels:1780000,dpr:1.28,detail:.88},{pixels:3686400,dpr:2,detail:1.22}];
+let quality=1,canvas=$('#sky'),W=1600,H=1000,bank=.722,portrait=false;
+const view=()=> Math.min(1,W/1080);
